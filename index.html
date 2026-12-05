@@ -10,6 +10,46 @@
 <meta property="og:description" content="本日のおすすめ情報はこちら💕">
 <meta property="og:image" content="https://matsuyama-talent.github.io/news-20261206/kanna2.jpg?v=5">
 <meta property="og:url" content="https://matsuyama-talent.github.io/news-20261206/?v=5">
+  .nav-menu {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 999;
+  color: #ffe4a0;
+}
+
+.nav-menu summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+}
+
+.menu-icon {
+  display: block;
+  font-size: 32px;
+}
+
+.menu-panel {
+  position: absolute;
+  right: 0;
+  width: 230px;
+  background: #fff8e6;
+  border: 2px solid #d9b65c;
+  border-radius: 12px;
+}
+
+.menu-panel a {
+  display: block;
+  padding: 15px;
+  color: #850f19;
+  text-decoration: none;
+}
+
+.header {
+  position: relative;
+  padding-top: 65px;
+}
   <style>
 /* 右上メニュー */
 .header {
@@ -332,6 +372,14 @@ body::before {
     <span class="menu-icon">☰</span>
     メニュー
   </summary>
+  <nav class="menu-panel">
+    <a href="#top">トップページ</a>
+  </nav>
+</details>
+  <summary>
+    <span class="menu-icon">☰</span>
+    メニュー
+  </summary>
 
   <nav class="menu-panel">
     <a href="#top">🏠 トップページ</a>
@@ -343,11 +391,11 @@ body::before {
     <a href="#shop">🏢 店舗情報</a>
     <a href="#map">📍 アクセス</a>
     <a href="#parking">🚗 駐車場</a>
-  </nav>
+</nav>
 </details>
 
-  <h1>💕 Talent NEWS 💕</h1>
-  <div>12月6日（日）</div>
+<h1>💕 Talent NEWS 💕</h1>
+<div>12月6日（日）</div>
 </div>
 
 <div class="heading">
