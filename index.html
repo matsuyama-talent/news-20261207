@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent NEWS</title>
+<!-- LINEプレビュー設定 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="💕 Talent NEWS 💕">
+<meta property="og:description" content="本日のおすすめ情報はこちら💕">
+<meta property="og:image" content="https://matsuyama-talent.github.io/news-20261206/kanna2.jpg?v=5">
+<meta property="og:url" content="https://matsuyama-talent.github.io/news-20261206/?v=5">
+  <style>
+/* 右上メニュー */
+.header {
+  position: relative;
+}
+
+.nav-menu {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+}
+
+.nav-menu summary {
+  list-style: none;
+  cursor: pointer;
+  color: #ffe4a0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-icon {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.menu-panel {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 230px;
+  background: #fff8e6;
+  border: 2px solid #d9b65c;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 8px 25px #0005;
+}
+
+.menu-panel a {
+  display: block;
+  color: #850f19;
+  padding: 14px 10px;
+  border-bottom: 1px solid #e6d4ab;
+  text-decoration: none;
+  text-align: left;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.menu-panel a:last-child {
+  border-bottom: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.header h1 {
+  padding-right: 35px;
+  font-size: 25px;
+}
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+.header,
+.heading,
+.message,
+.slider {
+  width: 100%;
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container > a {
+  display: block;
+  width: 100%;
+}
+
+.container > a img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg,#092c23,#174b38,#092c23);
+  font-family: 'Yu Gothic', sans-serif;
+  color: #333;
+}
+
+/* 雪のアニメーション */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 70px 90px,#fff 98%,transparent),
+    radial-gradient(3px 3px at 120px 40px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 170px 130px,#fff 98%,transparent);
+  background-size: 200px 200px;
+  animation: snow 12s linear infinite;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 50px 600px;
+  }
+}
+
+.container {
+  position: relative;
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+
+/* クリスマスヘッダー */
+.header {
+  background: linear-gradient(135deg,#850f19,#d52b39,#850f19);
+  color: #fff;
+  text-align: center;
+  padding: 25px 10px;
+  border: 3px solid #e8c66b;
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(255,215,100,0.35);
+}
+
+.header h1 {
+  color: #fff4ce;
+  text-shadow: 0 2px 5px #690000;
+}
+
+.header::before {
+  content: "✦ ❄ MERRY CHRISTMAS ❄ ✦";
+  display: block;
+  color: #ffe5a0;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.header::after {
+  content: "🎄　🎁　🔔　🎁　🎄";
+  display: block;
+  margin-top: 15px;
+  font-size: 22px;
+}
+
+/* 見出し */
+.heading {
+  color: #ffe4a0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 2px 6px #000;
+}
+
+.slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 14px;
+  padding: 10px 5px 20px;
+  scroll-snap-type: x mandatory;
+}
+
+/* 紹介カード */
+.card {
+  flex: 0 0 78%;
+  max-width: 300px;
+  background: linear-gradient(180deg,#ffffff,#fff8e6);
+  border: 3px solid #d9b65c;
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  scroll-snap-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card::before {
+  content: "✦ CHRISTMAS SPECIAL ✦";
+  display: block;
+  color: #b28a32;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #b51e2e;
+  margin: 10px 0;
+}
+
+/* ボタン */
+.profile-btn {
+  display: block;
+  background: linear-gradient(135deg,#8e101c,#d53240,#a41623);
+  color: #fff9df;
+  padding: 14px 8px;
+  margin-top: 12px;
+  border: 2px solid #d9b65c;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* お知らせ・料金表 */
+.message {
+  background: linear-gradient(180deg,#fff,#fff7df);
+  border: 3px solid #d9b65c;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.message h2 {
+  color: #b51e2e !important;
+}
+
+.swipe {
+  text-align: center;
+  color: #ffe4a0;
+  font-weight: bold;
+}
+
+.container > a {
+  display: block;
+  margin-top: 15px;
+}
+
+.container > a img {
+  border: 2px solid #d9b65c;
+}
+.header {
+  padding-top: 65px;
+}
+
+.header h1 {
+  padding-right: 0;
+  font-size: 26px;
+}
+
+.nav-menu {
+  top: 12px;
+  right: 12px;
+}
+
+.menu-panel {
+  max-width: 80vw;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.nav-menu[open] .menu-icon {
+  font-size: 0;
+}
+
+.nav-menu[open] .menu-icon::after {
+  content: "×";
+  font-size: 32px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="top">
+<div class="header">
+<details class="nav-menu">
+  <summary>
+    <span class="menu-icon">☰</span>
+    メニュー
+  </summary>
+
+  <nav class="menu-panel">
+    <a href="#top">🏠 トップページ</a>
+    <a href="#schedule">📅 出勤情報</a>
+    <a href="#members">👤 キャスト一覧</a>
+    <a href="#price">💰 料金表</a>
+    <a href="#event">🎁 イベント情報</a>
+    <a href="#news">🔔 お知らせ</a>
+    <a href="#shop">🏢 店舗情報</a>
+    <a href="#map">📍 アクセス</a>
+    <a href="#parking">🚗 駐車場</a>
+  </nav>
+</details>
+
+  <h1>💕 Talent NEWS 💕</h1>
+  <div>12月6日（日）</div>
+</div>
+
+<div class="heading">
+  <p>💕本日出勤おすすめ女の子紹介💕</p>
+</div>
+
+<p class="swipe">
+  👈 写真を横にスワイプ 👉
+</p>
+
+<div class="slider">
+
+  <!-- ★1人目 -->
+   <div class="card">
+    <div class="name">かんなさん（22）</div>
+    <img src="./kanna2.jpg" alt="かんなさん">
+
+    <a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/girlid-60907093/?lo=1">
+      プロフィールはこちらから
+    </a>
+  </div>
+
+  <!-- ★2人目 -->
+  <div class="card">
+    <div class="name">なのはさん（21）</div>
+    <img src="./nanoha.jpg" alt="なのはさん">
+
+    <a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/girlid-62721896/?lo=1">
+      プロフィールはこちらから
+    </a>
+  </div>
+
+  <!-- ★3人目 -->
+ <div class="card">
+    <div class="name">おとはさん（20）</div>
+    <img src="./otoha.jpg" alt="おとはさん">
+
+    <a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/girlid-69246680/?lo=1">
+      プロフィールはこちらから
+    </a>
+  </div>
+
+  <!-- ★4人目 -->
+  <div class="card">
+    <div class="name">かりんさん（21）</div>
+    <img src="./karin2.jpg" alt="かりんさん">
+
+    <a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/girlid-66396027/?lo=1">
+      プロフィールはこちらから
+    </a>
+  </div>
+
+ <!-- ★5人目 -->
+  <div class="card">
+    <div class="name">りくさん（22）</div>
+    <img src="./nophto.jpg" alt="りくさん">
+
+    <a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/girlid-70304284/?lo=1">
+      プロフィールはこちらから
+    </a>
+  </div>
+
+</div>
+
+<!-- ★お知らせの文章をここに貼り付け -->
+
+<div class="message">
+
+  <h2 style="color:#ff1493;">
+    💕 ネット先行予約料金 💕
+  </h2>
+
+  <div style="display:grid;grid-template-columns:0.8fr 1.2fr 1.2fr;gap:5px;text-align:center;">
+
+    <div style="background:#ff4fa3;color:#fff;padding:12px 2px;border-radius:8px;">時間</div>
+    <div style="background:#ff4fa3;color:#fff;padding:12px 2px;border-radius:8px;">スタンダード</div>
+    <div style="background:#d4a537;color:#fff;padding:12px 2px;border-radius:8px;">プレミアム</div>
+
+<div>45分</div><div>12,100</div><div>16,100</div>
+<div>60分</div><div>16,100</div><div>21,100</div>
+<div>75分</div><div>21,100</div><div>25,100</div>
+<div>90分</div><div>26,100</div><div>31,100</div>
+<div>120分</div><div>33,100</div><div>38,100</div>
+
+  </div>
+<a class="profile-btn" href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/A6ShopReservation/">
+ ご予約はこちらから
+</a>
+</div>
+<a href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/A6ShopReservation/">
+  <img src="./hanabirakurisumasu.png"
+       alt="お知らせ"
+       style="width:100%;height:auto;display:block;border-radius:12px;">
+  </a>
+<a href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/">
+<img src="./nanoha2.jpg" alt="お知らせ"
+     style="width:100%;height:auto;display:block;border-radius:12px;">
+</a>
+  <a href="https://www.cityheaven.net/ehime/A3801/A380101/talent_e/freespace-4/?lo=1">
+<img src="./mgfs1782549470.webp" alt="お知らせ"
+     style="width:100%;height:auto;display:block;border-radius:12px;">
+</a>
+</div>
+</body>
+</html>
