@@ -1,5 +1,3 @@
-name: Connection Test
-
 on:
   workflow_dispatch:
 
@@ -11,5 +9,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Test
+      - name: GitHub Actions Check
         run: echo "GitHub Actions OK"
+
+      - name: Connection Check
+        run: |
+          curl --fail --head --max-time 30 https://www.example.com/
+
+      - name: Test Complete
+        run: echo "Connection Test OK"
