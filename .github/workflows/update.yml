@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SOURCE_URL: "https://www.cityheaven.net/ehime/A3801/A380101/talent_e/attend/"
+
 jobs:
   update:
     runs-on: ubuntu-latest
