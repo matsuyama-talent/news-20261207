@@ -1,25 +1,20 @@
-from pathlib import Path
-import json
-from html.parser import HTMLParser
+    return None
 
-class PageParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.text = []
+data = fetch_data()
 
-    def handle_data(self, data):
-        data = data.strip()
-        if data:
-            self.text.append(data)
+if data is None:
+    print("取得処理が未設定です")
+    raise SystemExit(0)
 
-html = Path("source.html").read_text(encoding="utf-8")
+if not isinstance(data, dict):
+    raise ValueError("データ形式が不正です")
 
-parser = PageParser()
-parser.feed(html)
+if not isinstance(data.get("days"), dict):
+    raise ValueError("daysの形式が不正です")
 
-Path("parsed.json").write_text(
-    json.dumps(parser.text, ensure_ascii=False, indent=2),
+Path("source.json").write_text(
+    json.dumps(data, ensure_ascii=False, indent=2),
     encoding="utf-8"
 )
 
-print("HTML parsing completed")
+print("データ保存完了")
