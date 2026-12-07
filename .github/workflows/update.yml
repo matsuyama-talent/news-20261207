@@ -6,9 +6,6 @@ on:
 permissions:
   contents: write
 
-env:
-  SOURCE_URL: "https://www.cityheaven.net/ehime/A3801/A380101/talent_e/attend/"
-
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -30,7 +27,8 @@ jobs:
 
           print("Schedule JSON OK")
           PY
- name: Update timestamp
+
+      - name: Update timestamp
         run: |
           python - <<'PY'
           import json
@@ -47,7 +45,8 @@ jobs:
           with open("schedule.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=2)
           PY
- - name: Save changes
+
+      - name: Save changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
