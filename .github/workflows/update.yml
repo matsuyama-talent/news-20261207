@@ -2,6 +2,9 @@ name: Schedule Update
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'source.json'
 
 permissions:
   contents: write
@@ -14,33 +17,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate Schedule
-        run: |
-          python - <<'PY'
-          import json
-
-          with open("schedule.json", encoding="utf-8") as f:
-              data = json.load(f)
-
-          assert isinstance(data["days"], dict)
-          assert isinstance(data["updated"], str)
-
-          print("Schedule JSON OK")
-          PY
-
-      - name: Update timestamp
+      - name: Update JSON
         run: |
           python - <<'PY'
           import json
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
-          with open("schedule.json", encoding="utf-8") as f:
-              data = json.load(f)
+          with open("source.json", encoding="utf-8") as f:
+              source = json.load(f)
 
-          data["updated"] = datetime.now(
-              ZoneInfo("Asia/Tokyo")
-          ).strftime("%Y/%m/%d %H:%M")
+          assert isinstance(source["days"], dict)
+
+          data = {
+              "updated": datetime.now(
+                  ZoneInfo("Asia/Tokyo")
+              ).strftime("%Y/%m/%d %H:%M"),
+              "days": source["days"]
+          }
 
           with open("schedule.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=2)
