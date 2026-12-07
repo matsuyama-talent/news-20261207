@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talent NEWS | 出勤情報</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent NEWS | 週間出勤情報</title>
 
 <style>
 * {
@@ -13,38 +13,33 @@
 body {
   margin: 0;
   background: #092e23;
-  color: #fff;
+  color: white;
   font-family: "Yu Gothic", sans-serif;
 }
 
 .container {
   max-width: 700px;
   margin: auto;
-  padding: 15px;
+  padding: 12px;
 }
 
 .header {
-  background: linear-gradient(135deg,#8b0000,#c62828);
+  background: linear-gradient(135deg,#790000,#c62828);
   border: 2px solid #d4af37;
   border-radius: 15px;
-  padding: 25px 10px;
+  padding: 22px 10px;
   text-align: center;
 }
 
 .header h1 {
   color: #ffe5a0;
+  font-size: 28px;
   margin: 0;
-  font-size: 30px;
-}
-
-.header p {
-  margin-bottom: 0;
 }
 
 .heading {
-  text-align: center;
   color: #ffe5a0;
-  margin: 25px 0;
+  text-align: center;
 }
 
 .dates {
@@ -55,14 +50,26 @@ body {
 }
 
 .date {
-  flex: 0 0 85px;
-  background: #fff;
-  color: #174333;
+  flex: 0 0 82px;
   border: 1px solid #d4af37;
+  background: white;
+  color: #174333;
+  padding: 14px 5px;
   border-radius: 10px;
-  padding: 12px 5px;
-  text-align: center;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.date.active {
+  background: #b71c1c;
+  color: white;
+}
+
+#updated {
+  font-size: 12px;
+  color: #ffe5a0;
+  text-align: center;
+  margin-bottom: 18px;
 }
 
 .message {
@@ -70,25 +77,38 @@ body {
   border: 1px solid #d4af37;
   border-radius: 12px;
   text-align: center;
-  padding: 30px 10px;
+  padding: 25px 10px;
+}
+
+.entry {
+  background: #ffffff;
+  color: #333;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 15px;
+  border: 2px solid #d4af37;
+}
+
+.entry h3 {
+  margin: 0 0 8px;
+  color: #174333;
 }
 
 .back {
   display: block;
+  margin-top: 25px;
   background: #b71c1c;
   border: 1px solid #d4af37;
-  color: #fff;
-  text-decoration: none;
-  text-align: center;
+  color: white;
   padding: 15px;
   border-radius: 10px;
-  margin-top: 25px;
+  text-align: center;
+  text-decoration: none;
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
   <div class="header">
@@ -100,8 +120,10 @@ body {
 
   <div class="dates" id="dates"></div>
 
-  <div class="message">
-    データ連携準備中
+  <div id="updated">更新情報確認中</div>
+
+  <div id="results" class="message">
+    読み込み中...
   </div>
 
   <a class="back" href="./index.html">
@@ -111,21 +133,108 @@ body {
 </div>
 
 <script>
+let schedule = {};
+let selected = "";
+
 const weekdays = ["日","月","火","水","木","金","土"];
 
 for (let i = 0; i < 7; i++) {
-  const date = new Date();
-  date.setDate(date.getDate() + i);
 
-  const box = document.createElement("div");
-  box.className = "date";
-  box.textContent =
-    (date.getMonth() + 1) + "/" +
-    date.getDate() + " (" +
-    weekdays[date.getDay()] + ")";
+  const d = new Date();
+  d.setDate(d.getDate() + i);
 
-  document.getElementById("dates").appendChild(box);
+  const key =
+    d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0");
+
+  const button = document.createElement("button");
+
+  button.className = "date";
+
+  button.textContent =
+    (d.getMonth()+1) + "/" +
+    d.getDate() + "(" +
+    weekdays[d.getDay()] + ")";
+
+  button.onclick = () => {
+
+    document.querySelectorAll(".date").forEach(
+      b => b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    selected = key;
+    render();
+  };
+
+  if(i === 0){
+    selected = key;
+    button.classList.add("active");
+  }
+
+  document.getElementById("dates").appendChild(button);
 }
+
+function render(){
+
+  const area = document.getElementById("results");
+  area.replaceChildren();
+
+  const entries = schedule[selected] || [];
+
+  if(entries.length === 0){
+    area.textContent = "掲載情報は準備中です";
+    return;
+  }
+
+  entries.forEach(entry => {
+
+    const card = document.createElement("div");
+    card.className = "entry";
+
+    const title = document.createElement("h3");
+    title.textContent = entry.title || "";
+
+    const detail = document.createElement("p");
+    detail.textContent = entry.detail || "";
+
+    card.append(title,detail);
+    area.appendChild(card);
+  });
+}
+
+async function load(){
+
+  try{
+
+    const response = await fetch(
+      "./schedule.json?v=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if(!response.ok) throw new Error();
+
+    const data = await response.json();
+
+    schedule = data.days || {};
+
+    document.getElementById("updated").textContent =
+      "最終更新：" + (data.updated || "未更新");
+
+    render();
+
+  }catch(error){
+
+    document.getElementById("updated").textContent =
+      "データ未連携";
+
+    document.getElementById("results").textContent =
+      "データ連携準備中です";
+  }
+}
+
+load();
 </script>
 
 </body>
