@@ -30,3 +30,20 @@ jobs:
 
           print("Schedule JSON OK")
           PY
+ name: Update timestamp
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          with open("schedule.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          data["updated"] = datetime.now(
+              ZoneInfo("Asia/Tokyo")
+          ).strftime("%Y/%m/%d %H:%M")
+
+          with open("schedule.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          PY
