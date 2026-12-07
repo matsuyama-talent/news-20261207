@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent NEWS | 出勤情報</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #092e23;
+  color: #fff;
+  font-family: "Yu Gothic", sans-serif;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+
+.header {
+  background: linear-gradient(135deg,#8b0000,#c62828);
+  border: 2px solid #d4af37;
+  border-radius: 15px;
+  padding: 25px 10px;
+  text-align: center;
+}
+
+.header h1 {
+  color: #ffe5a0;
+  margin: 0;
+  font-size: 30px;
+}
+
+.header p {
+  margin-bottom: 0;
+}
+
+.heading {
+  text-align: center;
+  color: #ffe5a0;
+  margin: 25px 0;
+}
+
+.dates {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.date {
+  flex: 0 0 85px;
+  background: #fff;
+  color: #174333;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  padding: 12px 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.message {
+  background: #174333;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.back {
+  display: block;
+  background: #b71c1c;
+  border: 1px solid #d4af37;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🎄 Talent NEWS 🎄</h1>
+    <p>週間出勤情報</p>
+  </div>
+
+  <h2 class="heading">SCHEDULE</h2>
+
+  <div class="dates" id="dates"></div>
+
+  <div class="message">
+    データ連携準備中
+  </div>
+
+  <a class="back" href="./index.html">
+    トップページへ戻る
+  </a>
+
+</div>
+
+<script>
+const weekdays = ["日","月","火","水","木","金","土"];
+
+for (let i = 0; i < 7; i++) {
+  const date = new Date();
+  date.setDate(date.getDate() + i);
+
+  const box = document.createElement("div");
+  box.className = "date";
+  box.textContent =
+    (date.getMonth() + 1) + "/" +
+    date.getDate() + " (" +
+    weekdays[date.getDay()] + ")";
+
+  document.getElementById("dates").appendChild(box);
+}
+</script>
+
+</body>
+</html>
