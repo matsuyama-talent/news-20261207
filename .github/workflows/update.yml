@@ -1,0 +1,29 @@
+name: Schedule Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Schedule
+        run: |
+          python - <<'PY'
+          import json
+
+          with open("schedule.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          assert isinstance(data["days"], dict)
+          assert isinstance(data["updated"], str)
+
+          print("Schedule JSON OK")
+          PY
